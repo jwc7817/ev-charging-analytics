@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import SpatialMap from './components/Map/SpatialMap';
 import { fetchStations } from './api/client';
+import StationStatsPanel from './components/Analytics/StationStatsPanel';
 
 const US_STATES = [
   'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA',
@@ -350,9 +351,17 @@ export default function App() {
           )}
         </div>
 
-        {/* GIS Map Viewport */}
-        <div style={{ flex: 1, height: '100%', width: '100%', position: 'relative' }}>
-          <SpatialMap stations={stations} onSelectStation={setSelectedStation} />
+
+        
+
+        
+        
+        {/* GIS Map + Summary Analytics Viewport */}
+        <div style={{ flex: 1, height: '100%', width: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+          <StationStatsPanel stations={stations} />
+          <div style={{ flex: 1, position: 'relative', width: '100%' }}>
+            <SpatialMap stations={stations} onSelectStation={setSelectedStation} />
+          </div>
         </div>
       </div>
     </div>
