@@ -201,11 +201,11 @@ export default function App() {
                 <p style={{ margin: '0 0 4px 0', fontSize: '11px', color: '#e2e8f0' }}>
                   💡 <strong>Query Logic:</strong> {llmExplanation}
                 </p>
-                {generatedSql && (
+                {/* {generatedSql && (
                   <pre style={{ margin: 0, fontSize: '10px', background: '#090d16', padding: '6px', borderRadius: '3px', color: '#34d399', overflowX: 'auto' }}>
                     {generatedSql}
                   </pre>
-                )}
+                )} */}
               </div>
             )}
           </div>

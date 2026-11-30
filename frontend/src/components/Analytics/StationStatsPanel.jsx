@@ -88,25 +88,25 @@ export default function StationStatsPanel({ stations = [] }) {
         <KpiCard
           label="Visible Stations"
           value={stats.total.toLocaleString()}
-          accent="#38bdf8"
+        //   accent="#38bdf8"
         />
         <KpiCard
           label="DC Fast Share"
           value={`${stats.dcFastPct}%`}
-          subtext={`${stats.dcFastCount.toLocaleString()} stations`}
-          accent="#ef4444"
+        //   subtext={`${stats.dcFastCount.toLocaleString()} stations`}
+        //   accent="#ef4444"
         />
         <KpiCard
           label="Total Grid Capacity"
           value={`${Number(stats.totalCapacityMw).toLocaleString()} MW`}
-          subtext={`${Math.round(stats.totalCapacityMw * 1000).toLocaleString()} kW total`}
-          accent="#34d399"
+        //   subtext={`${Math.round(stats.totalCapacityMw * 1000).toLocaleString()} kW total`}
+        //   accent="#34d399"
         />
         <KpiCard
           label="Avg Power / Station"
           value={`${stats.avgCapacityKw} kW`}
-          subtext="Across active selection"
-          accent="#fbbf24"
+        //   subtext="Across active selection"
+        //   accent="#fbbf24"
         />
       </div>
 
@@ -151,7 +151,7 @@ export default function StationStatsPanel({ stations = [] }) {
               <strong style={{ color: '#ef4444' }}>DC Fast:</strong> {stats.dcFastCount.toLocaleString()} ({stats.dcFastPct}%)
             </span>
             <span>
-              <strong style={{ color: '#3b82f6' }}>Level 2:</strong> {stats.standardCount.toLocaleString()} ({stats.standardPct}%)
+              <strong style={{ color: '#3b82f6' }}>Standard:</strong> {stats.standardCount.toLocaleString()} ({stats.standardPct}%)
             </span>
           </div>
         </div>

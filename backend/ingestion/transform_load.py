@@ -37,6 +37,14 @@ def init_db_schema():
             ON charging_stations USING gist (geom);
         """))
 
+    with engine.begin() as conn:
+            conn.execute(text("""
+                CREATE INDEX IF NOT EXISTS idx_charging_stations_geog_gist 
+                ON charging_stations USING GIST ((geom::geography));
+            """))
+
+
+
 def calculate_station_kw(s: Dict[str, Any]) -> float:
     """Calculates total station power capacity (kW) from explicit units or level heuristics."""
     total_kw = 0.0
