@@ -106,6 +106,10 @@ const FastStationCanvasLayer = L.Layer.extend({
     const dpr = window.devicePixelRatio || 1;
     const size = this._map.getSize();
 
+    const zoom = this._map.getZoom();
+    const zoomScale = zoom <= 5 ? 0.55 : zoom <= 7 ? 0.75 : 1.0;
+    ctx.globalAlpha = zoom <= 6 ? 0.5 : 0.75;
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, size.x, size.y);
 
@@ -131,23 +135,10 @@ const FastStationCanvasLayer = L.Layer.extend({
 
     this._visiblePoints = visible;
 
-    ctx.globalAlpha = 0.75;
+    ctx.globalAlpha = 0.5;
     ctx.lineWidth = 1;
 
-    // Pass 1: Level 2 / Standard
-    ctx.fillStyle = COLORS.standard;
-    ctx.strokeStyle = COLORS.standard;
-    ctx.beginPath();
-    for (let i = 0; i < visible.length; i++) {
-      const p = visible[i];
-      if (p.isDCFast) continue;
-      ctx.moveTo(p.x + p.radius, p.y);
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-    }
-    ctx.fill();
-    ctx.stroke();
-
-    // Pass 2: DC Fast
+    // Pass 1: DC Fast
     ctx.fillStyle = COLORS.dcFast;
     ctx.strokeStyle = COLORS.dcFast;
     ctx.beginPath();
@@ -155,10 +146,25 @@ const FastStationCanvasLayer = L.Layer.extend({
       const p = visible[i];
       if (!p.isDCFast) continue;
       ctx.moveTo(p.x + p.radius, p.y);
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.radius * zoomScale, 0, Math.PI * 2);
     }
     ctx.fill();
     ctx.stroke();
+    
+    // Pass 2: Level 2 / Standard
+    ctx.fillStyle = COLORS.standard;
+    ctx.strokeStyle = COLORS.standard;
+    ctx.beginPath();
+    for (let i = 0; i < visible.length; i++) {
+      const p = visible[i];
+      if (p.isDCFast) continue;
+      ctx.moveTo(p.x + p.radius, p.y);
+      ctx.arc(p.x, p.y, p.radius * zoomScale, 0, Math.PI * 2);
+    }
+    ctx.fill();
+    ctx.stroke();
+
+    
   },
 
   _findStationAt(pt) {
