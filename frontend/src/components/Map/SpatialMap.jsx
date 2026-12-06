@@ -19,7 +19,8 @@ const SIZE_SAMPLES = [
 // Shared radius formula so canvas markers and legend circles match 1:1
 function getStationRadius(capacityKw) {
   const cap = Number(capacityKw) || 1;
-  return Math.max(2.5, Math.log10(Math.max(1, cap))*1.25);
+  // const cap = 10;
+  return Math.max(2.5, Math.log10(Math.max(1, cap))*2);
 }
 
 // Parse station coordinates from multiple schema formats
@@ -367,7 +368,7 @@ export default function SpatialMap({ stations = [], onSelectStation }) {
 
     canvasLayer.setPoints(parsedPoints);
 
-    if (parsedPoints.length > 0 && parsedPoints.length < 10000) {
+    if (parsedPoints.length > 0 && parsedPoints.length < 100000) {
       map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
     }
   }, [stations]);
